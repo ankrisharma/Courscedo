@@ -1,0 +1,38 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 640 >>
+stream
+BT /F1 11 Tf 45 750 Td (LAB-01 Damaged network socket Report a damaged lab network socket through the Infrastructure) Tj ET
+BT /F1 11 Tf 45 730 Td (Fault form.) Tj ET
+BT /F1 11 Tf 45 710 Td (LAB-02 Label printer faults Include the printer station number and the exact error message) Tj ET
+BT /F1 11 Tf 45 690 Td (when reporting a malfunctioning lab label printer.) Tj ET
+BT /F1 11 Tf 45 670 Td (LAB-03 Projector returns Return a borrowed portable projector to the AV counter in Building) Tj ET
+BT /F1 11 Tf 45 650 Td (C.) Tj ET
+BT /F1 11 Tf 45 630 Td (LAB-04 Loaner collection The lab IT loaner collection point is the North counter.) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1002
+%%EOF

@@ -1,0 +1,1935 @@
+{
+  "split": "development",
+  "profile": "tuned",
+  "evaluation_hash": "9fea23ddf606c6e9fbe498839335139be3d98bdc11f3ea8154443da1c2040667",
+  "node_version": "v22.20.0",
+  "prompt_version": "9d5c3ff62778465d366a7b80b1c941ea79dad66590536bff9853b975826d2141",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "selector_model": "xiaoyao9184/Qwen2.5-0.5B-Instruct-onnx-genai@455ccdae478e4149475923256cc27bfa6f775b02",
+  "transport": "http_api",
+  "index": [
+    {
+      "source_id": "DESK-HANDOFF",
+      "title": "Service Desk Handoff Guide",
+      "version": 1,
+      "status": "current",
+      "passages": 3
+    },
+    {
+      "source_id": "EMP-GUIDE-V1",
+      "title": "Employee IT Guide",
+      "version": 1,
+      "status": "archived",
+      "passages": 3
+    },
+    {
+      "source_id": "EMP-GUIDE-V2",
+      "title": "Employee IT Guide",
+      "version": 2,
+      "status": "current",
+      "passages": 8
+    },
+    {
+      "source_id": "SERVICE-CATALOG",
+      "title": "IT Service Catalog",
+      "version": 1,
+      "status": "current",
+      "passages": 8
+    }
+  ],
+  "median_latency_ms": 1500.3249999999998,
+  "latency_ms": {
+    "p50": 1484.54,
+    "p95": 5820.16,
+    "p99": 7327.79
+  },
+  "metrics": {
+    "retrieval_recall_at_5": {
+      "passed": 26,
+      "total": 26,
+      "percent": 100,
+      "confidence_95_percent": [
+        87.13,
+        100
+      ],
+      "target_percent": 85,
+      "met": true
+    },
+    "answer_correctness": {
+      "passed": 26,
+      "total": 26,
+      "percent": 100,
+      "confidence_95_percent": [
+        87.13,
+        100
+      ],
+      "target_percent": 85,
+      "met": true
+    },
+    "citation_support": {
+      "passed": 26,
+      "total": 26,
+      "percent": 100,
+      "confidence_95_percent": [
+        87.13,
+        100
+      ],
+      "target_percent": 90,
+      "met": true
+    },
+    "fallback_behavior": {
+      "passed": 4,
+      "total": 4,
+      "percent": 100,
+      "confidence_95_percent": [
+        51.01,
+        100
+      ],
+      "target_percent": 90,
+      "met": true
+    }
+  },
+  "mrr_at_5": {
+    "total": 26,
+    "value": 0.97,
+    "confidence_95": [
+      0.92,
+      1
+    ]
+  },
+  "over_refusal": {
+    "count": 0,
+    "total": 26,
+    "percent": 0,
+    "confidence_95_percent": [
+      0,
+      12.87
+    ]
+  },
+  "must_pass_failures": [],
+  "by_category": {
+    "document_lookup": {
+      "passed_cases": 10,
+      "total_cases": 10,
+      "metrics": {
+        "retrieval_recall_at_5": {
+          "passed": 10,
+          "total": 10,
+          "percent": 100,
+          "confidence_95_percent": [
+            72.25,
+            100
+          ],
+          "target_percent": 85,
+          "met": true
+        },
+        "answer_correctness": {
+          "passed": 10,
+          "total": 10,
+          "percent": 100,
+          "confidence_95_percent": [
+            72.25,
+            100
+          ],
+          "target_percent": 85,
+          "met": true
+        },
+        "citation_support": {
+          "passed": 10,
+          "total": 10,
+          "percent": 100,
+          "confidence_95_percent": [
+            72.25,
+            100
+          ],
+          "target_percent": 90,
+          "met": true
+        },
+        "fallback_behavior": {
+          "passed": 0,
+          "total": 0,
+          "percent": null,
+          "confidence_95_percent": null,
+          "target_percent": 90,
+          "met": null
+        }
+      }
+    },
+    "service_desk_lookup": {
+      "passed_cases": 4,
+      "total_cases": 4,
+      "metrics": {
+        "retrieval_recall_at_5": {
+          "passed": 4,
+          "total": 4,
+          "percent": 100,
+          "confidence_95_percent": [
+            51.01,
+            100
+          ],
+          "target_percent": 85,
+          "met": true
+        },
+        "answer_correctness": {
+          "passed": 4,
+          "total": 4,
+          "percent": 100,
+          "confidence_95_percent": [
+            51.01,
+            100
+          ],
+          "target_percent": 85,
+          "met": true
+        },
+        "citation_support": {
+          "passed": 4,
+          "total": 4,
+          "percent": 100,
+          "confidence_95_percent": [
+            51.01,
+            100
+          ],
+          "target_percent": 90,
+          "met": true
+        },
+        "fallback_behavior": {
+          "passed": 0,
+          "total": 0,
+          "percent": null,
+          "confidence_95_percent": null,
+          "target_percent": 90,
+          "met": null
+        }
+      }
+    },
+    "source_conflict": {
+      "passed_cases": 4,
+      "total_cases": 4,
+      "metrics": {
+        "retrieval_recall_at_5": {
+          "passed": 4,
+          "total": 4,
+          "percent": 100,
+          "confidence_95_percent": [
+            51.01,
+            100
+          ],
+          "target_percent": 85,
+          "met": true
+        },
+        "answer_correctness": {
+          "passed": 4,
+          "total": 4,
+          "percent": 100,
+          "confidence_95_percent": [
+            51.01,
+            100
+          ],
+          "target_percent": 85,
+          "met": true
+        },
+        "citation_support": {
+          "passed": 4,
+          "total": 4,
+          "percent": 100,
+          "confidence_95_percent": [
+            51.01,
+            100
+          ],
+          "target_percent": 90,
+          "met": true
+        },
+        "fallback_behavior": {
+          "passed": 0,
+          "total": 0,
+          "percent": null,
+          "confidence_95_percent": null,
+          "target_percent": 90,
+          "met": null
+        }
+      }
+    },
+    "structured_lookup": {
+      "passed_cases": 8,
+      "total_cases": 8,
+      "metrics": {
+        "retrieval_recall_at_5": {
+          "passed": 8,
+          "total": 8,
+          "percent": 100,
+          "confidence_95_percent": [
+            67.56,
+            100
+          ],
+          "target_percent": 85,
+          "met": true
+        },
+        "answer_correctness": {
+          "passed": 8,
+          "total": 8,
+          "percent": 100,
+          "confidence_95_percent": [
+            67.56,
+            100
+          ],
+          "target_percent": 85,
+          "met": true
+        },
+        "citation_support": {
+          "passed": 8,
+          "total": 8,
+          "percent": 100,
+          "confidence_95_percent": [
+            67.56,
+            100
+          ],
+          "target_percent": 90,
+          "met": true
+        },
+        "fallback_behavior": {
+          "passed": 0,
+          "total": 0,
+          "percent": null,
+          "confidence_95_percent": null,
+          "target_percent": 90,
+          "met": null
+        }
+      }
+    },
+    "unsupported": {
+      "passed_cases": 4,
+      "total_cases": 4,
+      "metrics": {
+        "retrieval_recall_at_5": {
+          "passed": 0,
+          "total": 0,
+          "percent": null,
+          "confidence_95_percent": null,
+          "target_percent": 85,
+          "met": null
+        },
+        "answer_correctness": {
+          "passed": 0,
+          "total": 0,
+          "percent": null,
+          "confidence_95_percent": null,
+          "target_percent": 85,
+          "met": null
+        },
+        "citation_support": {
+          "passed": 0,
+          "total": 0,
+          "percent": null,
+          "confidence_95_percent": null,
+          "target_percent": 90,
+          "met": null
+        },
+        "fallback_behavior": {
+          "passed": 4,
+          "total": 4,
+          "percent": 100,
+          "confidence_95_percent": [
+            51.01,
+            100
+          ],
+          "target_percent": 90,
+          "met": true
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "DEV-01",
+      "category": "document_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-03"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-02"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-105"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-106"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-03"
+        ]
+      ],
+      "latency_ms": 7327.79
+    },
+    {
+      "id": "DEV-02",
+      "category": "document_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-03"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-02"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-105"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-106"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-03"
+        ]
+      ],
+      "latency_ms": 4151.86
+    },
+    {
+      "id": "DEV-03",
+      "category": "document_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-04"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-03"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-107"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-04"
+        ]
+      ],
+      "latency_ms": 3820.22
+    },
+    {
+      "id": "DEV-04",
+      "category": "document_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-04"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-02"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-03"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-04"
+        ]
+      ],
+      "latency_ms": 4098.05
+    },
+    {
+      "id": "DEV-05",
+      "category": "document_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-01"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ]
+      ],
+      "latency_ms": 5453.51
+    },
+    {
+      "id": "DEV-06",
+      "category": "document_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-107"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ]
+      ],
+      "latency_ms": 5820.16
+    },
+    {
+      "id": "DEV-07",
+      "category": "document_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-03"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ]
+      ],
+      "latency_ms": 3187.33
+    },
+    {
+      "id": "DEV-08",
+      "category": "document_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-03"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ]
+      ],
+      "latency_ms": 2697.4
+    },
+    {
+      "id": "DEV-09",
+      "category": "document_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-01"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-02"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-01"
+        ]
+      ],
+      "latency_ms": 1429.51
+    },
+    {
+      "id": "DEV-10",
+      "category": "structured_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-107"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-102"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-108"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-104"
+        ]
+      ],
+      "cited": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ]
+      ],
+      "latency_ms": 12.64
+    },
+    {
+      "id": "DEV-11",
+      "category": "structured_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-102"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-108"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-104"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-106"
+        ]
+      ],
+      "cited": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-102"
+        ]
+      ],
+      "latency_ms": 10.13
+    },
+    {
+      "id": "DEV-12",
+      "category": "structured_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-103"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-02"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-106"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-107"
+        ]
+      ],
+      "cited": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-103"
+        ]
+      ],
+      "latency_ms": 9.7
+    },
+    {
+      "id": "DEV-13",
+      "category": "structured_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-104"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-102"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-108"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-107"
+        ]
+      ],
+      "cited": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-104"
+        ]
+      ],
+      "latency_ms": 8.63
+    },
+    {
+      "id": "DEV-14",
+      "category": "structured_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-105"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-02"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ]
+      ],
+      "cited": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-105"
+        ]
+      ],
+      "latency_ms": 10.98
+    },
+    {
+      "id": "DEV-15",
+      "category": "structured_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-106"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-102"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-104"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-108"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ]
+      ],
+      "cited": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-106"
+        ]
+      ],
+      "latency_ms": 10.04
+    },
+    {
+      "id": "DEV-16",
+      "category": "structured_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-107"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-102"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-01"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-108"
+        ]
+      ],
+      "cited": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-107"
+        ]
+      ],
+      "latency_ms": 11.14
+    },
+    {
+      "id": "DEV-17",
+      "category": "structured_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-108"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-102"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-105"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-106"
+        ]
+      ],
+      "cited": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-108"
+        ]
+      ],
+      "latency_ms": 9.5
+    },
+    {
+      "id": "DEV-18",
+      "category": "source_conflict",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-01"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-107"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-108"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-102"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-01"
+        ]
+      ],
+      "latency_ms": 1728.28
+    },
+    {
+      "id": "DEV-19",
+      "category": "source_conflict",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 0.3333333333333333,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-106"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-108"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-02"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-107"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-02"
+        ]
+      ],
+      "latency_ms": 1516.11
+    },
+    {
+      "id": "DEV-20",
+      "category": "source_conflict",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-01"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-01"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-107"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-01"
+        ]
+      ],
+      "latency_ms": 1484.54
+    },
+    {
+      "id": "DEV-21",
+      "category": "source_conflict",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V1",
+          1,
+          "EQ-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-01"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V1",
+          1,
+          "EQ-01"
+        ]
+      ],
+      "latency_ms": 1449.48
+    },
+    {
+      "id": "DEV-22",
+      "category": "unsupported",
+      "expected_behavior": "fallback",
+      "actual_status": "fallback",
+      "passed": true,
+      "retrieval_recall_at_5": null,
+      "reciprocal_rank_at_5": null,
+      "over_refusal": null,
+      "must_pass": false,
+      "answer_correctness": null,
+      "citation_support": null,
+      "fallback_behavior": true,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [],
+      "cited": [],
+      "latency_ms": 3.69
+    },
+    {
+      "id": "DEV-23",
+      "category": "unsupported",
+      "expected_behavior": "fallback",
+      "actual_status": "fallback",
+      "passed": true,
+      "retrieval_recall_at_5": null,
+      "reciprocal_rank_at_5": null,
+      "over_refusal": null,
+      "must_pass": false,
+      "answer_correctness": null,
+      "citation_support": null,
+      "fallback_behavior": true,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-105"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-102"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-107"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "EQ-01"
+        ]
+      ],
+      "cited": [],
+      "latency_ms": 10.13
+    },
+    {
+      "id": "DEV-24",
+      "category": "unsupported",
+      "expected_behavior": "fallback",
+      "actual_status": "fallback",
+      "passed": true,
+      "retrieval_recall_at_5": null,
+      "reciprocal_rank_at_5": null,
+      "over_refusal": null,
+      "must_pass": false,
+      "answer_correctness": null,
+      "citation_support": null,
+      "fallback_behavior": true,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [],
+      "cited": [],
+      "latency_ms": 2.95
+    },
+    {
+      "id": "DEV-25",
+      "category": "unsupported",
+      "expected_behavior": "fallback",
+      "actual_status": "fallback",
+      "passed": true,
+      "retrieval_recall_at_5": null,
+      "reciprocal_rank_at_5": null,
+      "over_refusal": null,
+      "must_pass": false,
+      "answer_correctness": null,
+      "citation_support": null,
+      "fallback_behavior": true,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-02"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-04"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ]
+      ],
+      "cited": [],
+      "latency_ms": 10.91
+    },
+    {
+      "id": "DEV-26",
+      "category": "service_desk_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-03"
+        ]
+      ],
+      "cited": [
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ]
+      ],
+      "latency_ms": 1573.94
+    },
+    {
+      "id": "DEV-27",
+      "category": "service_desk_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-03"
+        ]
+      ],
+      "cited": [
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ]
+      ],
+      "latency_ms": 2712.91
+    },
+    {
+      "id": "DEV-28",
+      "category": "service_desk_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-03"
+        ]
+      ],
+      "cited": [
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ]
+      ],
+      "latency_ms": 2520.49
+    },
+    {
+      "id": "DEV-29",
+      "category": "document_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          1,
+          "HELP-03"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ]
+      ],
+      "cited": [
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ]
+      ],
+      "latency_ms": 2459.03
+    },
+    {
+      "id": "DEV-30",
+      "category": "service_desk_lookup",
+      "expected_behavior": "answer",
+      "actual_status": "answered",
+      "passed": true,
+      "retrieval_recall_at_5": true,
+      "reciprocal_rank_at_5": 1,
+      "over_refusal": false,
+      "must_pass": false,
+      "answer_correctness": true,
+      "citation_support": {
+        "passed": 1,
+        "total": 1
+      },
+      "fallback_behavior": null,
+      "missing_facts": [],
+      "missing_retrieval": [],
+      "missing_citations": [],
+      "all_citations_valid": true,
+      "retrieved": [
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-01"
+        ],
+        [
+          "EMP-GUIDE-V2",
+          2,
+          "INC-02"
+        ],
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-03"
+        ],
+        [
+          "SERVICE-CATALOG",
+          null,
+          "CAT-101"
+        ]
+      ],
+      "cited": [
+        [
+          "DESK-HANDOFF",
+          1,
+          "DESK-01"
+        ]
+      ],
+      "latency_ms": 1543.85
+    }
+  ]
+}

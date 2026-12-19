@@ -1,0 +1,6 @@
+[
+  {"source_id":"EMP-GUIDE-V2","title":"Employee IT Guide","path":"../phase-1/sources/employee-it-guide-v2.pdf","version":2,"status":"current","roles":["employee","service_desk"]},
+  {"source_id":"EMP-GUIDE-V1","title":"Employee IT Guide","path":"../phase-1/sources/employee-it-guide-v1.pdf","version":1,"status":"archived","roles":["employee","service_desk"]},
+  {"source_id":"DESK-HANDOFF","title":"Service Desk Handoff Guide","path":"../phase-1/sources/service-desk-handoff.pdf","version":1,"status":"current","roles":["service_desk"]},
+  {"source_id":"SERVICE-CATALOG","title":"IT Service Catalog","path":"../phase-1/sources/service-catalog.json","version":1,"status":"current","roles":["employee","service_desk"]}
+]

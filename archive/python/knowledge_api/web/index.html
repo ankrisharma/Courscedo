@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Knowledge Assistant</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/chat.js" defer></script>
+  <script src="/assets/document-tests.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">IT</span><span>Knowledge<br>Assistant</span></div>
+      <nav class="navigation" aria-label="Workspace">
+        <button class="new-chat" id="show-chat" type="button" aria-current="page">Chat</button>
+        <button class="new-chat" id="show-tests" type="button">Document tests</button>
+      </nav>
+      <div class="data-note">Internal IT support<br><span>Synthetic pilot sources</span></div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <span class="topbar-title" id="workspace-title">IT support</span>
+        <div class="topbar-actions">
+          <button class="secondary" id="new-chat" type="button">New chat</button>
+          <button class="access" id="access" type="button" aria-label="Connect to IT support"><span id="access-state">Disconnected</span><span id="access-action">Connect</span></button>
+        </div>
+      </header>
+      <section class="feed" id="feed" aria-label="Conversation">
+        <div class="conversation">
+          <div class="welcome" id="welcome">
+            <h1>How can IT help?</h1>
+            <p>Ask about equipment, accounts, or support procedures. Open a citation to check the answer against its source.</p>
+            <div class="suggestions" aria-label="Suggested questions">
+              <button type="button" data-question="How do I report a lost company device?"><span>Report a lost device</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-question="Who approves a standard laptop request?"><span>Request a laptop</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-question="Where can I reset my password?"><span>Reset a password</span><span aria-hidden="true">↗</span></button>
+              <button type="button" data-question="What are the Service Desk opening hours?"><span>Check service desk hours</span><span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div id="messages" aria-live="polite" aria-relevant="additions text"></div>
+        </div>
+      </section>
+      <div class="composer-area" id="composer-area">
+        <form class="composer" id="question-form">
+          <label class="sr-only" for="question">Ask an IT question</label>
+          <textarea id="question" rows="2" maxlength="600" placeholder="Ask an IT question…" required></textarea>
+          <button class="primary" id="send" type="submit">Send <span aria-hidden="true">↑</span></button>
+        </form>
+        <p class="composer-note" id="composer-note" role="status"></p>
+      </div>
+      <section class="feed test-workspace" id="test-workspace" aria-labelledby="tests-title" hidden>
+        <div class="test-content">
+          <header class="test-heading">
+            <h1 id="tests-title" tabindex="-1">Document tests</h1>
+            <p>Run questions through the knowledge pipeline and compare answers with your expectations.</p>
+          </header>
+          <p class="test-card" id="test-access">Connect with a service desk token to run tests.</p>
+          <form class="test-form" id="test-form" hidden>
+            <fieldset class="test-card" id="test-fields">
+              <legend>Test sources</legend>
+              <div class="test-source-options">
+                <label><input type="radio" name="test-source" value="uploads" checked> Upload documents</label>
+                <label><input type="radio" name="test-source" value="pilot"> Use pilot index</label>
+              </div>
+              <div id="test-uploads">
+                <label for="test-documents">PDFs and JSON service catalogs</label>
+                <input type="file" id="test-documents" accept=".pdf,.json" aria-describedby="upload-note" multiple required>
+                <p id="upload-note">Choose up to five files, under 12 MiB total. The files are indexed for this run only.</p>
+              </div>
+              <div class="case-heading">
+                <h2>Test cases</h2>
+                <button class="secondary" id="example-test" type="button">Load pilot example</button>
+              </div>
+              <div id="test-cases"></div>
+              <div class="test-actions">
+                <button class="secondary" id="add-test" type="button">Add case</button>
+                <button class="primary" type="submit">Run tests</button>
+              </div>
+            </fieldset>
+          </form>
+          <p id="test-status" class="test-status" role="status"></p>
+          <p id="test-error" class="form-error" role="alert"></p>
+          <section id="test-results" aria-label="Test results" tabindex="-1" hidden></section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="access-dialog" aria-labelledby="access-title">
+    <div class="dialog-heading"><h2 id="access-title">Connect to IT support</h2><button class="close" id="close-access" type="button" aria-label="Close connection dialog">×</button></div>
+    <form id="access-form" autocomplete="off">
+      <label for="token">Pilot access token</label>
+      <input id="token" type="password" required spellcheck="false" autocomplete="off" autocapitalize="off">
+      <p class="dialog-note">Use the token provided for your pilot role.</p>
+      <p class="form-error" id="access-error" role="alert"></p>
+      <button class="primary" id="connect" type="submit">Connect</button>
+    </form>
+  </dialog>
+  <dialog class="source-dialog" id="source-dialog" aria-labelledby="source-title">
+    <div class="dialog-heading"><h2 id="source-title">Source evidence</h2><button class="close" id="close-source" type="button" aria-label="Close source evidence">×</button></div>
+    <p class="source-location" id="source-location"></p>
+    <div class="source-content" id="source-content" aria-live="polite"></div>
+  </dialog>
+  <template id="test-case-template">
+    <fieldset class="test-case">
+      <legend></legend>
+      <label>Question <input name="question" type="text" maxlength="600" required></label>
+      <div class="case-options">
+        <label>Expected status
+          <select name="expected_status">
+            <option value="answered">Answered</option>
+            <option value="fallback">Fallback</option>
+            <option value="partial">Partial</option>
+            <option value="conflict">Conflict</option>
+          </select>
+        </label>
+        <label>Run as
+          <select name="role">
+            <option value="employee">Employee</option>
+            <option value="service_desk">Service desk</option>
+          </select>
+        </label>
+      </div>
+      <label>Expected answer text (optional) <input name="expected_text" type="text" maxlength="300" placeholder="A phrase the answer should contain"></label>
+      <button class="remove-case" type="button">Remove case</button>
+    </fieldset>
+  </template>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "source_id": "SERVICE-CATALOG",
+  "title": "IT Service Catalog",
+  "version": 1,
+  "records": [
+    {"record_id":"CAT-101","service":"Standard laptop","request_channel":"Equipment Request portal","approver":"Line manager","estimate":"5 business days after approval"},
+    {"record_id":"CAT-102","service":"External monitor","request_channel":"Equipment Request portal","approver":"Cost-center owner","estimate":"7 business days after approval"},
+    {"record_id":"CAT-103","service":"Guest Wi-Fi access","request_channel":"Visitor Services form","approver":"Employee sponsor","estimate":"1 business day after approval"},
+    {"record_id":"CAT-104","service":"Software license","request_channel":"Software Request portal","approver":"Application owner","estimate":"3 business days after approval"},
+    {"record_id":"CAT-105","service":"Replacement headset","request_channel":"Equipment Request portal","approver":"Service Desk","estimate":"2 business days after approval"},
+    {"record_id":"CAT-106","service":"Shared mailbox","request_channel":"Collaboration Request form","approver":"Mailbox owner","estimate":"2 business days after approval"},
+    {"record_id":"CAT-107","service":"Temporary loaner laptop","request_channel":"Walk-up IT desk","approver":"Service Desk","estimate":"1 business day after approval"},
+    {"record_id":"CAT-108","service":"Docking station","request_channel":"Equipment Request portal","approver":"Line manager","estimate":"4 business days after approval"}
+  ]
+}

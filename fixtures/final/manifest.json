@@ -1,0 +1,6 @@
+[
+  {"source_id":"LAB-GUIDE","title":"Lab IT Guide","path":"lab-guide.pdf","version":1,"status":"current"},
+  {"source_id":"LAB-NOTICE","title":"Lab Support Notice","path":"lab-notice.pdf","version":1,"status":"current"},
+  {"source_id":"LAB-DESK","title":"Lab Service Desk Procedure","path":"lab-desk.pdf","version":1,"status":"current"},
+  {"source_id":"LAB-CATALOG","title":"Lab Service Catalog","path":"lab-catalog.json","version":1,"status":"current"}
+]

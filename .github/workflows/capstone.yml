@@ -1,0 +1,31 @@
+name: Capstone validation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 3 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.20.0'
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: models-1110a243-455ccdae-${{ runner.os }}
+      - run: npm ci
+      - run: npm run validate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capstone-evaluation
+          path: data/reports/capstone-*.json

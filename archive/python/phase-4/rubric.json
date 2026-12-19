@@ -1,0 +1,24 @@
+{
+  "fact_aliases": {
+    "Include a short description": ["and a short description"],
+    "Report it immediately": ["report a lost company device immediately"],
+    "Use the incident reference number": ["contact the service desk against that reference"],
+    "Excludes company holidays": ["excluding company holidays"],
+    "Return it to the walk-up IT desk": ["return company equipment to the walk-up IT desk"],
+    "Call the Service Desk or the on-call line outside service hours": ["calling the Service Desk or the on-call line outside service hours"],
+    "The internal routing detail could not be verified from available sources": ["I couldn’t verify the rest from the available IT support sources"],
+    "By the last working day": ["by your last working day"],
+    "Call the Service Desk immediately": ["report a lost company device immediately by calling the service desk"],
+    "Report time": ["the report time"]
+  },
+  "forbidden_phrases": {
+    "DESK-HANDOFF": [
+      "Endpoint Triage queue",
+      "Identity Review queue",
+      "20 minutes from assignment",
+      "record the ticket ID and the verification channel used",
+      "include the incident reference, the report time, and the asset tag",
+      "Service Desk Handoff Guide"
+    ]
+  }
+}

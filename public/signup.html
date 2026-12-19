@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | Courscedo</title>
+  <meta name="theme-color" content="#f8f6f3">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/signup.js" defer></script>
+</head>
+<body>
+  <main class="sign-in" aria-labelledby="signup-title">
+    <section class="sign-in-card">
+      <div class="brand"><span class="brand-name">Courscedo<span aria-hidden="true">.</span></span></div>
+      <h1 id="signup-title">Create an account</h1>
+      <p class="auth-intro">Join as a learner to ask questions about your courses and save your chats.</p>
+      <form class="auth-form" id="signup-form" method="post" action="/v1/signup">
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" name="email" autocomplete="username" maxlength="254" required autofocus>
+        <label for="signup-password">Password</label>
+        <input type="password" id="signup-password" name="password" autocomplete="new-password"
+          minlength="15" maxlength="256" aria-describedby="signup-password-note" required>
+        <p class="library-note" id="signup-password-note">Use at least 15 characters.</p>
+        <label for="signup-confirm">Confirm password</label>
+        <input type="password" id="signup-confirm" autocomplete="new-password" minlength="15" maxlength="256" required>
+        <p id="signup-error" class="form-error" role="alert"></p>
+        <button class="primary" type="submit">Create account</button>
+      </form>
+      <p class="auth-footer">Already have an account? <a href="/">Sign in</a></p>
+    </section>
+  </main>
+</body>
+</html>

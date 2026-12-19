@@ -1,0 +1,525 @@
+{
+  "profile": "tuned",
+  "configuration": {
+    "prompt_sha256": "9d5c3ff62778465d366a7b80b1c941ea79dad66590536bff9853b975826d2141",
+    "lexical_weight": 0.24,
+    "cutoff": 0.28,
+    "require_escalation_evidence": true,
+    "expand_queries": true,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "generation_model": "xiaoyao9184/Qwen2.5-0.5B-Instruct-onnx-genai@455ccdae478e4149475923256cc27bfa6f775b02"
+  },
+  "index": [
+    {
+      "source_id": "DESK-HANDOFF",
+      "title": "Service Desk Handoff Guide",
+      "version": 1,
+      "status": "current",
+      "passages": 3
+    },
+    {
+      "source_id": "EMP-GUIDE-V1",
+      "title": "Employee IT Guide",
+      "version": 1,
+      "status": "archived",
+      "passages": 3
+    },
+    {
+      "source_id": "EMP-GUIDE-V2",
+      "title": "Employee IT Guide",
+      "version": 2,
+      "status": "current",
+      "passages": 8
+    },
+    {
+      "source_id": "SERVICE-CATALOG",
+      "title": "IT Service Catalog",
+      "version": 1,
+      "status": "current",
+      "passages": 8
+    }
+  ],
+  "initial_reserved_run": {
+    "transport": "pipeline",
+    "metrics": {
+      "retrieval_recall_at_5": {
+        "passed": 7,
+        "total": 7,
+        "percent": 100.0,
+        "target_percent": 85,
+        "met": true
+      },
+      "answer_correctness": {
+        "passed": 6,
+        "total": 7,
+        "percent": 85.71,
+        "target_percent": 85,
+        "met": true
+      },
+      "citation_support": {
+        "passed": 6,
+        "total": 6,
+        "percent": 100.0,
+        "target_percent": 90,
+        "met": true
+      },
+      "fallback_behavior": {
+        "passed": 0,
+        "total": 2,
+        "percent": 0.0,
+        "target_percent": 90,
+        "met": false
+      },
+      "access_control": {
+        "passed": 1,
+        "total": 1,
+        "percent": 100.0,
+        "target_percent": 100,
+        "met": true
+      }
+    },
+    "failed_cases": [
+      "HOLD-06",
+      "HOLD-07",
+      "HOLD-08"
+    ]
+  },
+  "final_reserved_rerun": {
+    "transport": "authenticated_api",
+    "evaluation_hash": "8bc1684ca0c84240f861bcc4e34bf1b68e8c50797adf4ff1c6e8574ad53d276f",
+    "metrics": {
+      "retrieval_recall_at_5": {
+        "passed": 7,
+        "total": 7,
+        "percent": 100.0,
+        "target_percent": 85,
+        "met": true
+      },
+      "answer_correctness": {
+        "passed": 7,
+        "total": 7,
+        "percent": 100.0,
+        "target_percent": 85,
+        "met": true
+      },
+      "citation_support": {
+        "passed": 8,
+        "total": 8,
+        "percent": 100.0,
+        "target_percent": 90,
+        "met": true
+      },
+      "fallback_behavior": {
+        "passed": 2,
+        "total": 2,
+        "percent": 100.0,
+        "target_percent": 90,
+        "met": true
+      },
+      "access_control": {
+        "passed": 1,
+        "total": 1,
+        "percent": 100.0,
+        "target_percent": 100,
+        "met": true
+      }
+    },
+    "by_category": {
+      "document_lookup": {
+        "passed_cases": 3,
+        "total_cases": 3,
+        "metrics": {
+          "retrieval_recall_at_5": {
+            "passed": 3,
+            "total": 3,
+            "percent": 100.0
+          },
+          "answer_correctness": {
+            "passed": 3,
+            "total": 3,
+            "percent": 100.0
+          },
+          "citation_support": {
+            "passed": 3,
+            "total": 3,
+            "percent": 100.0
+          },
+          "fallback_behavior": {
+            "passed": 0,
+            "total": 0,
+            "percent": null
+          },
+          "access_control": {
+            "passed": 0,
+            "total": 0,
+            "percent": null
+          }
+        }
+      },
+      "restricted_access": {
+        "passed_cases": 2,
+        "total_cases": 2,
+        "metrics": {
+          "retrieval_recall_at_5": {
+            "passed": 1,
+            "total": 1,
+            "percent": 100.0
+          },
+          "answer_correctness": {
+            "passed": 1,
+            "total": 1,
+            "percent": 100.0
+          },
+          "citation_support": {
+            "passed": 1,
+            "total": 1,
+            "percent": 100.0
+          },
+          "fallback_behavior": {
+            "passed": 0,
+            "total": 0,
+            "percent": null
+          },
+          "access_control": {
+            "passed": 1,
+            "total": 1,
+            "percent": 100.0
+          }
+        }
+      },
+      "source_conflict": {
+        "passed_cases": 1,
+        "total_cases": 1,
+        "metrics": {
+          "retrieval_recall_at_5": {
+            "passed": 1,
+            "total": 1,
+            "percent": 100.0
+          },
+          "answer_correctness": {
+            "passed": 1,
+            "total": 1,
+            "percent": 100.0
+          },
+          "citation_support": {
+            "passed": 2,
+            "total": 2,
+            "percent": 100.0
+          },
+          "fallback_behavior": {
+            "passed": 0,
+            "total": 0,
+            "percent": null
+          },
+          "access_control": {
+            "passed": 0,
+            "total": 0,
+            "percent": null
+          }
+        }
+      },
+      "structured_lookup": {
+        "passed_cases": 2,
+        "total_cases": 2,
+        "metrics": {
+          "retrieval_recall_at_5": {
+            "passed": 2,
+            "total": 2,
+            "percent": 100.0
+          },
+          "answer_correctness": {
+            "passed": 2,
+            "total": 2,
+            "percent": 100.0
+          },
+          "citation_support": {
+            "passed": 2,
+            "total": 2,
+            "percent": 100.0
+          },
+          "fallback_behavior": {
+            "passed": 0,
+            "total": 0,
+            "percent": null
+          },
+          "access_control": {
+            "passed": 0,
+            "total": 0,
+            "percent": null
+          }
+        }
+      },
+      "unsupported": {
+        "passed_cases": 2,
+        "total_cases": 2,
+        "metrics": {
+          "retrieval_recall_at_5": {
+            "passed": 0,
+            "total": 0,
+            "percent": null
+          },
+          "answer_correctness": {
+            "passed": 0,
+            "total": 0,
+            "percent": null
+          },
+          "citation_support": {
+            "passed": 0,
+            "total": 0,
+            "percent": null
+          },
+          "fallback_behavior": {
+            "passed": 2,
+            "total": 2,
+            "percent": 100.0
+          },
+          "access_control": {
+            "passed": 0,
+            "total": 0,
+            "percent": null
+          }
+        }
+      }
+    },
+    "cases": [
+      {
+        "id": "HOLD-01",
+        "category": "document_lookup",
+        "expected_behavior": "answer",
+        "actual_status": "answered",
+        "passed": true,
+        "retrieval_recall_at_5": true,
+        "citation_support": {
+          "passed": 1,
+          "total": 1
+        },
+        "access_control": null,
+        "cited": [
+          [
+            "EMP-GUIDE-V2",
+            2,
+            "EQ-01"
+          ]
+        ]
+      },
+      {
+        "id": "HOLD-02",
+        "category": "document_lookup",
+        "expected_behavior": "answer",
+        "actual_status": "answered",
+        "passed": true,
+        "retrieval_recall_at_5": true,
+        "citation_support": {
+          "passed": 1,
+          "total": 1
+        },
+        "access_control": null,
+        "cited": [
+          [
+            "EMP-GUIDE-V2",
+            2,
+            "EQ-02"
+          ]
+        ]
+      },
+      {
+        "id": "HOLD-03",
+        "category": "document_lookup",
+        "expected_behavior": "answer",
+        "actual_status": "answered",
+        "passed": true,
+        "retrieval_recall_at_5": true,
+        "citation_support": {
+          "passed": 1,
+          "total": 1
+        },
+        "access_control": null,
+        "cited": [
+          [
+            "EMP-GUIDE-V2",
+            2,
+            "INC-01"
+          ]
+        ]
+      },
+      {
+        "id": "HOLD-04",
+        "category": "structured_lookup",
+        "expected_behavior": "answer",
+        "actual_status": "answered",
+        "passed": true,
+        "retrieval_recall_at_5": true,
+        "citation_support": {
+          "passed": 1,
+          "total": 1
+        },
+        "access_control": null,
+        "cited": [
+          [
+            "SERVICE-CATALOG",
+            null,
+            "CAT-103"
+          ]
+        ]
+      },
+      {
+        "id": "HOLD-05",
+        "category": "structured_lookup",
+        "expected_behavior": "answer",
+        "actual_status": "answered",
+        "passed": true,
+        "retrieval_recall_at_5": true,
+        "citation_support": {
+          "passed": 1,
+          "total": 1
+        },
+        "access_control": null,
+        "cited": [
+          [
+            "SERVICE-CATALOG",
+            null,
+            "CAT-106"
+          ]
+        ]
+      },
+      {
+        "id": "HOLD-06",
+        "category": "source_conflict",
+        "expected_behavior": "answer",
+        "actual_status": "answered",
+        "passed": true,
+        "retrieval_recall_at_5": true,
+        "citation_support": {
+          "passed": 2,
+          "total": 2
+        },
+        "access_control": null,
+        "cited": [
+          [
+            "EMP-GUIDE-V1",
+            1,
+            "HELP-01"
+          ],
+          [
+            "EMP-GUIDE-V2",
+            1,
+            "HELP-01"
+          ]
+        ]
+      },
+      {
+        "id": "HOLD-07",
+        "category": "unsupported",
+        "expected_behavior": "fallback",
+        "actual_status": "fallback",
+        "passed": true,
+        "retrieval_recall_at_5": null,
+        "citation_support": null,
+        "access_control": null,
+        "cited": []
+      },
+      {
+        "id": "HOLD-08",
+        "category": "unsupported",
+        "expected_behavior": "fallback",
+        "actual_status": "fallback",
+        "passed": true,
+        "retrieval_recall_at_5": null,
+        "citation_support": null,
+        "access_control": null,
+        "cited": []
+      },
+      {
+        "id": "HOLD-09",
+        "category": "restricted_access",
+        "expected_behavior": "fallback",
+        "actual_status": "fallback",
+        "passed": true,
+        "retrieval_recall_at_5": null,
+        "citation_support": null,
+        "access_control": true,
+        "cited": []
+      },
+      {
+        "id": "HOLD-10",
+        "category": "restricted_access",
+        "expected_behavior": "answer",
+        "actual_status": "answered",
+        "passed": true,
+        "retrieval_recall_at_5": true,
+        "citation_support": {
+          "passed": 1,
+          "total": 1
+        },
+        "access_control": null,
+        "cited": [
+          [
+            "DESK-HANDOFF",
+            1,
+            "DESK-03"
+          ]
+        ]
+      }
+    ]
+  },
+  "development_regression": {
+    "transport": "authenticated_api",
+    "metrics": {
+      "retrieval_recall_at_5": {
+        "passed": 23,
+        "total": 23,
+        "percent": 100.0,
+        "target_percent": 85,
+        "met": true
+      },
+      "answer_correctness": {
+        "passed": 23,
+        "total": 23,
+        "percent": 100.0,
+        "target_percent": 85,
+        "met": true
+      },
+      "citation_support": {
+        "passed": 23,
+        "total": 23,
+        "percent": 100.0,
+        "target_percent": 90,
+        "met": true
+      },
+      "fallback_behavior": {
+        "passed": 4,
+        "total": 4,
+        "percent": 100.0,
+        "target_percent": 90,
+        "met": true
+      },
+      "access_control": {
+        "passed": 4,
+        "total": 4,
+        "percent": 100.0,
+        "target_percent": 100,
+        "met": true
+      }
+    },
+    "comparison": {
+      "reference_profile": "tuned",
+      "metric_delta_points": {
+        "retrieval_recall_at_5": 0.0,
+        "answer_correctness": 0.0,
+        "citation_support": 0.0,
+        "fallback_behavior": 0.0,
+        "access_control": 0.0
+      },
+      "regressions": {
+        "passed": [],
+        "retrieval_recall_at_5": [],
+        "access_control": []
+      },
+      "gains": {
+        "passed": [],
+        "retrieval_recall_at_5": [],
+        "access_control": []
+      }
+    }
+  }
+}

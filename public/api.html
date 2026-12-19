@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courscedo API</title>
+  <meta name="theme-color" content="#f8f6f3">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="test-content">
+    <header class="test-heading"><h1>Courscedo API</h1></header>
+    <p>Sign in with email and password and send the returned session cookie. Send <code>X-Course</code> with the course ID and <code>X-Requested-With: IncedoCourseAssistant</code> on POST and DELETE requests. Knowledge Base requests require an owner assigned to the course.</p>
+    <dl class="test-card">
+      <dt><code>POST /v1/questions</code></dt><dd>Send a JSON <code>question</code> to query published course materials. The answer includes citation evidence.</dd>
+      <dt><code>GET /v1/chats</code> and <code>POST /v1/chats</code></dt><dd>List your chats for the course or create a chat with a <code>question</code> and unique <code>requestId</code>.</dd>
+      <dt><code>POST /v1/chats/{id}/questions</code></dt><dd>Send a <code>question</code> and a unique <code>requestId</code> to queue an answer. Read it from <code>GET /v1/chats/{id}</code>.</dd>
+      <dt><code>POST /v1/session</code></dt><dd>Sign in with JSON <code>email</code> and <code>password</code> fields.</dd>
+      <dt><code>POST /v1/signup</code></dt><dd>Create a learner account with JSON <code>email</code> and <code>password</code> fields.</dd>
+      <dt><code>GET /v1/session</code></dt><dd>Check the signed-in role and assigned courses.</dd>
+      <dt><code>DELETE /v1/session</code></dt><dd>Sign out and revoke the session.</dd>
+      <dt><code>GET /v1/knowledge-base</code></dt><dd>List draft and published files and the current test status.</dd>
+      <dt><code>POST /v1/knowledge-base/documents</code></dt><dd>Save multipart <code>documents</code> files to the draft.</dd>
+      <dt><code>DELETE /v1/knowledge-base/documents/{id}</code></dt><dd>Remove a file from the draft.</dd>
+      <dt><code>POST /v1/knowledge-base/tests</code></dt><dd>Run the multipart JSON <code>cases</code> against the complete draft.</dd>
+      <dt><code>POST /v1/knowledge-base/publish</code></dt><dd>Send the tested draft <code>revision</code> as JSON to publish it.</dd>
+      <dt><code>GET /v1/metrics</code></dt><dd>Inspect request metrics.</dd>
+    </dl>
+    <p><a href="/openapi.json">OpenAPI specification</a> · <a href="/">Back to the app</a></p>
+  </main>
+</body>
+</html>

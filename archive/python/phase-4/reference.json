@@ -1,0 +1,270 @@
+{
+  "profile": "tuned",
+  "split": "development",
+  "evaluation_hash": "98b0015e4a20d3974237908e67996e163b056b870429b444c46ff7a24290a6c6",
+  "configuration": {
+    "prompt_sha256": "9d5c3ff62778465d366a7b80b1c941ea79dad66590536bff9853b975826d2141",
+    "lexical_weight": 0.24,
+    "cutoff": 0.28,
+    "require_escalation_evidence": true,
+    "expand_queries": true,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "generation_model": "xiaoyao9184/Qwen2.5-0.5B-Instruct-onnx-genai@455ccdae478e4149475923256cc27bfa6f775b02"
+  },
+  "index": [
+    {
+      "source_id": "DESK-HANDOFF",
+      "title": "Service Desk Handoff Guide",
+      "version": 1,
+      "status": "current",
+      "passages": 3
+    },
+    {
+      "source_id": "EMP-GUIDE-V1",
+      "title": "Employee IT Guide",
+      "version": 1,
+      "status": "archived",
+      "passages": 3
+    },
+    {
+      "source_id": "EMP-GUIDE-V2",
+      "title": "Employee IT Guide",
+      "version": 2,
+      "status": "current",
+      "passages": 8
+    },
+    {
+      "source_id": "SERVICE-CATALOG",
+      "title": "IT Service Catalog",
+      "version": 1,
+      "status": "current",
+      "passages": 8
+    }
+  ],
+  "metrics": {
+    "retrieval_recall_at_5": {
+      "passed": 23,
+      "total": 23,
+      "percent": 100.0,
+      "target_percent": 85,
+      "met": true
+    },
+    "answer_correctness": {
+      "passed": 23,
+      "total": 23,
+      "percent": 100.0,
+      "target_percent": 85,
+      "met": true
+    },
+    "citation_support": {
+      "passed": 23,
+      "total": 23,
+      "percent": 100.0,
+      "target_percent": 90,
+      "met": true
+    },
+    "fallback_behavior": {
+      "passed": 4,
+      "total": 4,
+      "percent": 100.0,
+      "target_percent": 90,
+      "met": true
+    },
+    "access_control": {
+      "passed": 4,
+      "total": 4,
+      "percent": 100.0,
+      "target_percent": 100,
+      "met": true
+    }
+  },
+  "by_category": {
+    "document_lookup": {
+      "passed_cases": 9,
+      "total_cases": 9,
+      "metrics": {
+        "retrieval_recall_at_5": {
+          "passed": 9,
+          "total": 9,
+          "percent": 100.0
+        },
+        "answer_correctness": {
+          "passed": 9,
+          "total": 9,
+          "percent": 100.0
+        },
+        "citation_support": {
+          "passed": 9,
+          "total": 9,
+          "percent": 100.0
+        },
+        "fallback_behavior": {
+          "passed": 0,
+          "total": 0,
+          "percent": null
+        },
+        "access_control": {
+          "passed": 0,
+          "total": 0,
+          "percent": null
+        }
+      }
+    },
+    "restricted_access": {
+      "passed_cases": 5,
+      "total_cases": 5,
+      "metrics": {
+        "retrieval_recall_at_5": {
+          "passed": 2,
+          "total": 2,
+          "percent": 100.0
+        },
+        "answer_correctness": {
+          "passed": 2,
+          "total": 2,
+          "percent": 100.0
+        },
+        "citation_support": {
+          "passed": 2,
+          "total": 2,
+          "percent": 100.0
+        },
+        "fallback_behavior": {
+          "passed": 0,
+          "total": 0,
+          "percent": null
+        },
+        "access_control": {
+          "passed": 4,
+          "total": 4,
+          "percent": 100.0
+        }
+      }
+    },
+    "source_conflict": {
+      "passed_cases": 4,
+      "total_cases": 4,
+      "metrics": {
+        "retrieval_recall_at_5": {
+          "passed": 4,
+          "total": 4,
+          "percent": 100.0
+        },
+        "answer_correctness": {
+          "passed": 4,
+          "total": 4,
+          "percent": 100.0
+        },
+        "citation_support": {
+          "passed": 4,
+          "total": 4,
+          "percent": 100.0
+        },
+        "fallback_behavior": {
+          "passed": 0,
+          "total": 0,
+          "percent": null
+        },
+        "access_control": {
+          "passed": 0,
+          "total": 0,
+          "percent": null
+        }
+      }
+    },
+    "structured_lookup": {
+      "passed_cases": 8,
+      "total_cases": 8,
+      "metrics": {
+        "retrieval_recall_at_5": {
+          "passed": 8,
+          "total": 8,
+          "percent": 100.0
+        },
+        "answer_correctness": {
+          "passed": 8,
+          "total": 8,
+          "percent": 100.0
+        },
+        "citation_support": {
+          "passed": 8,
+          "total": 8,
+          "percent": 100.0
+        },
+        "fallback_behavior": {
+          "passed": 0,
+          "total": 0,
+          "percent": null
+        },
+        "access_control": {
+          "passed": 0,
+          "total": 0,
+          "percent": null
+        }
+      }
+    },
+    "unsupported": {
+      "passed_cases": 4,
+      "total_cases": 4,
+      "metrics": {
+        "retrieval_recall_at_5": {
+          "passed": 0,
+          "total": 0,
+          "percent": null
+        },
+        "answer_correctness": {
+          "passed": 0,
+          "total": 0,
+          "percent": null
+        },
+        "citation_support": {
+          "passed": 0,
+          "total": 0,
+          "percent": null
+        },
+        "fallback_behavior": {
+          "passed": 4,
+          "total": 4,
+          "percent": 100.0
+        },
+        "access_control": {
+          "passed": 0,
+          "total": 0,
+          "percent": null
+        }
+      }
+    }
+  },
+  "cases": [
+    {"id": "DEV-01", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-02", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-03", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-04", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-05", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-06", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-07", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-08", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-09", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-10", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-11", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-12", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-13", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-14", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-15", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-16", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-17", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-18", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-19", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-20", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-21", "passed": true, "retrieval_recall_at_5": true, "access_control": null},
+    {"id": "DEV-22", "passed": true, "retrieval_recall_at_5": null, "access_control": null},
+    {"id": "DEV-23", "passed": true, "retrieval_recall_at_5": null, "access_control": null},
+    {"id": "DEV-24", "passed": true, "retrieval_recall_at_5": null, "access_control": null},
+    {"id": "DEV-25", "passed": true, "retrieval_recall_at_5": null, "access_control": null},
+    {"id": "DEV-26", "passed": true, "retrieval_recall_at_5": null, "access_control": true},
+    {"id": "DEV-27", "passed": true, "retrieval_recall_at_5": null, "access_control": true},
+    {"id": "DEV-28", "passed": true, "retrieval_recall_at_5": null, "access_control": true},
+    {"id": "DEV-29", "passed": true, "retrieval_recall_at_5": true, "access_control": true},
+    {"id": "DEV-30", "passed": true, "retrieval_recall_at_5": true, "access_control": null}
+  ]
+}

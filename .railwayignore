@@ -1,0 +1,14 @@
+*
+!Dockerfile
+!.dockerignore
+!railway.json
+!package.json
+!package-lock.json
+!src/
+!src/**
+!public/
+!public/**
+!scripts/
+!scripts/account.js
+!course-materials/
+!course-materials/**

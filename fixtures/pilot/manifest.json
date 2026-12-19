@@ -1,0 +1,6 @@
+[
+  {"source_id":"EMP-GUIDE-V2","title":"Employee IT Guide","path":"sources/employee-it-guide-v2.pdf","version":2,"status":"current"},
+  {"source_id":"EMP-GUIDE-V1","title":"Employee IT Guide","path":"sources/employee-it-guide-v1.pdf","version":1,"status":"archived"},
+  {"source_id":"DESK-HANDOFF","title":"Service Desk Handoff Guide","path":"sources/service-desk-handoff.pdf","version":1,"status":"current"},
+  {"source_id":"SERVICE-CATALOG","title":"IT Service Catalog","path":"sources/service-catalog.json","version":1,"status":"current"}
+]

@@ -1,0 +1,31 @@
+{
+  "fact_aliases": {
+    "Include a short description": [
+      "and a short description"
+    ],
+    "Report it immediately": [
+      "report a lost company device immediately"
+    ],
+    "Use the incident reference number": [
+      "contact the service desk against that reference"
+    ],
+    "Excludes company holidays": [
+      "excluding company holidays"
+    ],
+    "Return it to the walk-up IT desk": [
+      "return company equipment to the walk-up IT desk"
+    ],
+    "Call the Service Desk or the on-call line outside service hours": [
+      "calling the Service Desk or the on-call line outside service hours"
+    ],
+    "By the last working day": [
+      "by your last working day"
+    ],
+    "Call the Service Desk immediately": [
+      "report a lost company device immediately by calling the service desk"
+    ],
+    "Report time": [
+      "the report time"
+    ]
+  }
+}

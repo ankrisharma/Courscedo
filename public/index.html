@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courscedo</title>
+  <meta name="theme-color" content="#f8f6f3">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/chat.js" defer></script>
+  <script src="/assets/document-library.js" defer></script>
+  <script src="/assets/document-tests.js" defer></script>
+</head>
+<body>
+  <main class="sign-in" id="sign-in" aria-labelledby="sign-in-title">
+    <section class="sign-in-card">
+      <div class="brand">
+        <span class="brand-name">Courscedo<span aria-hidden="true">.</span></span>
+      </div>
+      <h1 id="sign-in-title">Sign in</h1>
+      <form class="auth-form" id="sign-in-form" method="post" action="/v1/session">
+        <label for="sign-in-email">Email</label>
+        <input type="email" id="sign-in-email" name="username" autocomplete="username" maxlength="254" required autofocus>
+        <label for="sign-in-password">Password</label>
+        <input type="password" id="sign-in-password" name="password" autocomplete="current-password" maxlength="256" required>
+        <p id="sign-in-error" class="form-error" role="alert"></p>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+      <p class="auth-footer">New to Courscedo? <a href="/signup">Create an account</a></p>
+    </section>
+  </main>
+  <div class="shell" id="app-shell" hidden>
+    <aside class="sidebar" id="chat-sidebar">
+      <div class="brand">
+        <span class="brand-name">Courscedo<span aria-hidden="true">.</span></span>
+      </div>
+      <button class="primary sidebar-new" id="new-chat" type="button"><span aria-hidden="true">+</span> New chat</button>
+      <nav class="navigation" aria-label="Workspace">
+        <button class="nav-button" id="show-chat" type="button" aria-current="page">Chat</button>
+        <button class="nav-button" id="show-library" type="button" hidden>Knowledge Base</button>
+        <button class="nav-button" id="show-tests" type="button" hidden>Document tests</button>
+      </nav>
+      <section class="chat-history" aria-labelledby="chat-history-title">
+        <h2 id="chat-history-title">Course chats</h2>
+        <p class="library-note" id="chat-history-note"></p>
+        <ul id="chat-history-list"></ul>
+      </section>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <div class="topbar-context">
+          <div class="workspace-heading">
+            <button class="secondary mobile-sidebar" id="toggle-sidebar" type="button" aria-controls="chat-sidebar" aria-expanded="false">Chats</button>
+            <p id="workspace-heading">New chat</p>
+          </div>
+          <label class="course-control" for="course-selector">
+            <span>Course</span>
+            <select id="course-selector">
+              <option value="human-edge">Rediscovering the Human Edge in the AI Age</option>
+              <option value="data-paradox">Unlocking ROI from Data – Mastering the Data Paradox</option>
+              <option value="digital-age">Successful Digital Transformation – Winning in the Digital Age</option>
+            </select>
+          </label>
+        </div>
+        <div class="topbar-actions">
+          <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false">
+            <span>Dark mode</span><span class="theme-track" aria-hidden="true"></span>
+          </button>
+          <details class="account-menu" id="account-menu">
+            <summary><span id="role-label">Learner</span></summary>
+            <div class="account-panel">
+              <span id="account-email"></span>
+              <button class="secondary" id="sign-out" type="button">Sign out</button>
+            </div>
+          </details>
+        </div>
+      </header>
+      <section class="feed" id="feed" aria-label="Conversation">
+        <div class="conversation">
+          <div class="welcome" id="welcome">
+            <header class="welcome-banner">
+              <h1 id="course-welcome-title">Rediscovering the Human Edge in the AI Age</h1>
+              <p>Ask a question about this course. Open a citation to check the answer against the course materials.</p>
+            </header>
+          </div>
+          <div id="messages" aria-live="polite" aria-relevant="additions text"></div>
+        </div>
+      </section>
+      <div class="composer-area" id="composer-area">
+        <form class="composer" id="question-form">
+          <label class="sr-only" for="question">Ask a course question</label>
+          <textarea id="question" rows="2" maxlength="600" placeholder="Ask Courscedo about this course…" required></textarea>
+          <button class="primary" id="send" type="submit">Send <span aria-hidden="true">↑</span></button>
+        </form>
+        <p class="composer-note" id="composer-note" role="status"></p>
+      </div>
+      <section class="feed" id="library-workspace" aria-labelledby="library-title" hidden>
+        <div class="test-content">
+          <header class="test-heading">
+            <h1 id="library-title" tabindex="-1">Knowledge Base</h1>
+            <p>Manage course materials and test changes before publishing them to learner chat.</p>
+          </header>
+          <div class="knowledge-views" role="group" aria-label="Course materials version">
+            <button class="secondary" id="view-published" type="button" aria-pressed="true">Published</button>
+            <button class="secondary" id="view-draft" type="button" aria-pressed="false">Draft</button>
+          </div>
+          <section class="test-card" id="published-panel" aria-labelledby="published-title">
+            <h2 id="published-title">Published materials</h2>
+            <p class="library-note" id="published-status"></p>
+            <ul class="library-list" id="published-files"></ul>
+          </section>
+          <div id="draft-panel" hidden>
+          <form class="test-card library-upload" id="library-form">
+            <label for="library-files">Upload draft documents</label>
+            <p class="library-note" id="library-upload-note">Add up to five files under 12 MiB total. A file with the same name replaces its draft copy.</p>
+            <div class="library-toolbar">
+              <input type="file" id="library-files" aria-describedby="library-upload-note" multiple required>
+              <button type="submit" class="primary" id="library-save">Save to draft</button>
+            </div>
+          </form>
+          <section class="test-card library-saved" aria-labelledby="library-saved-title">
+            <div class="library-toolbar">
+              <h2 id="library-saved-title">Draft materials</h2>
+            </div>
+            <p class="library-note" id="draft-status"></p>
+            <ul class="library-list" id="library-list" aria-labelledby="library-saved-title" hidden></ul>
+            <p class="library-note" id="missing-published-note" hidden></p>
+            <div class="test-actions">
+              <button class="secondary" id="restore-published" type="button" hidden>Restore missing published files</button>
+              <button class="secondary" id="library-open-tests" type="button">Go to document tests</button>
+              <button class="primary" id="publish-draft" type="button" disabled>Publish draft</button>
+            </div>
+          </section>
+          </div>
+          <p id="library-status" class="test-status" role="status"></p>
+          <p id="library-error" class="form-error" role="alert"></p>
+        </div>
+      </section>
+      <section class="feed test-workspace" id="test-workspace" aria-labelledby="tests-title" hidden>
+        <div class="test-content">
+          <header class="test-heading">
+            <h1 id="tests-title" tabindex="-1">Document tests</h1>
+            <p>Run your questions against the complete draft. Include at least one expected answer phrase to verify that the draft can cite supporting material.</p>
+          </header>
+          <form class="test-form" id="test-form">
+            <fieldset class="test-card" id="test-fields">
+              <legend>Test sources</legend>
+              <fieldset class="test-library" id="test-library">
+                <legend>Draft materials</legend>
+                <p class="library-note" id="test-draft-status"></p>
+                <ul class="test-files" id="test-selected-files"></ul>
+              </fieldset>
+              <div class="case-heading">
+                <h2>Test cases</h2>
+              </div>
+              <div id="test-cases"></div>
+              <div class="test-actions">
+                <button class="secondary" id="add-test" type="button">Add case</button>
+                <button class="secondary" id="return-to-draft" type="button">Back to draft</button>
+                <button class="primary" type="submit">Run tests</button>
+              </div>
+            </fieldset>
+          </form>
+          <p id="test-status" class="test-status" role="status"></p>
+          <p id="test-error" class="form-error" role="alert"></p>
+          <section id="test-results" aria-label="Test results" tabindex="-1" hidden></section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog class="source-dialog" id="source-dialog" aria-labelledby="source-title">
+    <div class="dialog-heading"><h2 id="source-title">Source evidence</h2><button class="close" id="close-source" type="button" aria-label="Close source evidence">×</button></div>
+    <p class="source-location" id="source-location"></p>
+    <div class="source-content" id="source-content" aria-live="polite"></div>
+  </dialog>
+  <template id="test-case-template">
+    <fieldset class="test-case">
+      <legend></legend>
+      <label>Question <input name="question" type="text" maxlength="600" required></label>
+      <label>Expected status
+        <select name="expected_status">
+          <option value="answered">Answered</option>
+          <option value="fallback">Fallback</option>
+          <option value="partial">Partial</option>
+          <option value="conflict">Conflict</option>
+        </select>
+      </label>
+      <label>Expected answer text (optional) <input name="expected_text" type="text" maxlength="300" placeholder="A phrase the answer should contain"></label>
+      <button class="remove-case" type="button">Remove case</button>
+    </fieldset>
+  </template>
+</body>
+</html>

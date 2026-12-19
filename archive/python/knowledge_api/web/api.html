@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Knowledge Assistant API</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="test-content">
+    <header class="test-heading"><h1>IT Knowledge Assistant API</h1></header>
+    <p>Send the role token using the <code>Authorization: Bearer</code> header.</p>
+    <dl class="test-card">
+      <dt><code>GET /v1/session</code></dt><dd>Check the current role.</dd>
+      <dt><code>POST /v1/questions</code></dt><dd>Send a JSON object with a <code>question</code> field.</dd>
+      <dt><code>GET /v1/citations</code></dt><dd>Open a citation URL returned with an answer.</dd>
+      <dt><code>POST /v1/document-tests</code></dt><dd>Use a service desk token and send a multipart request with a JSON <code>cases</code> field and optional <code>documents</code> files.</dd>
+      <dt><code>GET /v1/metrics</code></dt><dd>Inspect request metrics with a service desk token.</dd>
+    </dl>
+    <p><a href="/openapi.json">OpenAPI specification</a> · <a href="/">Back to the app</a></p>
+  </main>
+</body>
+</html>

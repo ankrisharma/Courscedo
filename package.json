@@ -1,0 +1,29 @@
+{
+  "name": "it-knowledge-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/start.js",
+    "stage:vercel": "node scripts/stage-vercel.js",
+    "account": "node scripts/account.js",
+    "ingest": "node scripts/ingest.js",
+    "test": "node --test tests/*.test.js",
+    "evaluate": "node scripts/evaluate.js",
+    "validate": "node scripts/validate.js",
+    "demo": "node scripts/demo.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "he": "^1.2.0",
+    "node-xlsx": "0.25.0",
+    "onnxruntime-node": "^1.31.1",
+    "pdf-parse": "^2.4.5",
+    "tokenizers": "^1.0.0",
+    "word-extractor": "1.0.4",
+    "yauzl": "3.4.0"
+  }
+}
