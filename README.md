@@ -30,7 +30,7 @@ The models use the local Hugging Face cache and download on first use if their f
 
 The backend Docker image runs the API and background chat worker together. Attach a persistent volume at `/data` for SQLite and the model cache, and use `/healthz` as the service health check. The Railway configuration uses one replica. Provision the first course owner using the account command below on the backend with the production volume mounted.
 
-After the backend has an HTTPS origin, run `npm run stage:vercel -- https://your-backend.example.com`. Deploy the generated `data/vercel-site` directory to Vercel. It contains the website and rewrites `/v1/*` to the backend so authentication stays on the same browser origin. The staged website excludes the local database and course source files.
+Import the GitHub repository into Vercel and set `COURSCEDO_BACKEND_URL` to the hosted backend HTTPS origin before deploying. The repository’s `vercel.ts` serves the website from `public` and rewrites `/v1/*` to the backend so authentication stays on the same browser origin. For a direct CLI deployment, `npm run stage:vercel -- https://your-backend.example.com` creates an equivalent static project at `data/vercel-site`.
 
 ## Learners and course owners
 
