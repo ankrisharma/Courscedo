@@ -13,14 +13,20 @@ const miniRevision = '1110a243fdf4706b3f48f1d95db1a4f5529b4d41';
 const qwen = 'xiaoyao9184/Qwen2.5-0.5B-Instruct-onnx-genai';
 const qwenRevision = '455ccdae478e4149475923256cc27bfa6f775b02';
 const qwenFolder = 'cpu_and_mobile/cpu-int4-rtn-block-32-acc-level-4';
-const options = { executionProviders: ['cpu'], intraOpNumThreads: Math.min(4, availableParallelism()) };
+const reranker = 'cross-encoder/ms-marco-MiniLM-L6-v2';
+const rerankerRevision = '233902d25c440f23af6f7d6e94d2946bac0bee0a';
+const hosted = process.env.VERCEL === '1';
+const gatewayModel = process.env.COURSCEDO_SELECTOR_MODEL;
+const options = { executionProviders: ['cpu'], intraOpNumThreads: hosted ? 1 : Math.min(4, availableParallelism()) };
 const noLimits = { padding: false, truncation: false };
-export const modelVersions = { embedding_model: `${miniLM}@${miniRevision}`, selector_model: `${qwen}@${qwenRevision}` };
+export const modelVersions = { embedding_model: `${miniLM}@${miniRevision}`,
+  selector_model: hosted ? gatewayModel || `${reranker}@${rerankerRevision}` : `${qwen}@${qwenRevision}` };
 export const indexFormat = `${miniLM}@${miniRevision}:mean-l2-f32:chunks-v1`;
 export const dimensions = 384;
 
 async function modelDirectory(repo, revision, files) {
-  const cache = process.env.HF_HUB_CACHE || join(process.env.HF_HOME || join(homedir(), '.cache', 'huggingface'), 'hub');
+  const cache = process.env.HF_HUB_CACHE || join(process.env.HF_HOME ||
+    (hosted ? '/tmp/courscedo-huggingface' : join(homedir(), '.cache', 'huggingface')), 'hub');
   const root = join(cache, `models--${repo.replace('/', '--')}`, 'snapshots', revision);
   for (const file of files) {
     const target = join(root, file);
@@ -58,13 +64,16 @@ function lazy(load) {
   });
 }
 
-const embeddingModel = lazy(async () => {
-  const root = await modelDirectory(miniLM, miniRevision, ['tokenizer.json', 'onnx/model.onnx']);
+async function loadBert(repo, revision) {
+  const root = await modelDirectory(repo, revision, ['tokenizer.json', 'onnx/model.onnx']);
   return {
     tokenizer: Tokenizer.fromFile(join(root, 'tokenizer.json')),
     session: await ort.InferenceSession.create(join(root, 'onnx', 'model.onnx'), options),
   };
-});
+}
+
+const embeddingModel = lazy(() => loadBert(miniLM, miniRevision));
+const hostedReranker = lazy(() => loadBert(reranker, rerankerRevision));
 
 const selectorModel = lazy(async () => {
   const files = ['tokenizer.json', 'model.onnx', 'model.onnx.data'].map(name => `${qwenFolder}/${name}`);
@@ -112,6 +121,14 @@ export async function splitText(text, { size = 220, overlap = 20 } = {}) {
 
 const integerTensor = (values, dims) => new ort.Tensor('int64', BigInt64Array.from(values, BigInt), dims);
 
+function bertFeeds(session, batch) {
+  const dims = [batch.length, batch[0].length];
+  const tensor = field => integerTensor(batch.flatMap(item => Array.from(item[field])), dims);
+  const feeds = { input_ids: tensor('ids'), attention_mask: tensor('attentionMask') };
+  if (session.inputNames.includes('token_type_ids')) feeds.token_type_ids = tensor('typeIds');
+  return feeds;
+}
+
 export async function embed(texts) {
   if (!texts.length) return [];
   const { tokenizer, session } = await embeddingModel();
@@ -122,13 +139,7 @@ export async function embed(texts) {
     });
     const width = batch[0].length;
     if (width > 256) throw new Error('Embedding input exceeds 256 tokens');
-    const feeds = {
-      input_ids: integerTensor(batch.flatMap(item => Array.from(item.ids)), [batch.length, width]),
-      attention_mask: integerTensor(batch.flatMap(item => Array.from(item.attentionMask)), [batch.length, width]),
-    };
-    if (session.inputNames.includes('token_type_ids')) {
-      feeds.token_type_ids = integerTensor(batch.flatMap(item => Array.from(item.typeIds)), [batch.length, width]);
-    }
+    const feeds = bertFeeds(session, batch);
     const { last_hidden_state: hidden } = await session.run(feeds);
     try {
       const data = hidden.data;
@@ -209,13 +220,55 @@ function promptObject(object) {
   return `{${Object.entries(object).map(([key, value]) => `${promptValue(key)}: ${promptValue(value)}`).join(', ')}}`;
 }
 
+async function hostedChoice(system, payload, trace) {
+  const { getVercelOidcToken } = await import('@vercel/oidc');
+  const token = process.env.AI_GATEWAY_API_KEY || await getVercelOidcToken();
+  const response = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: gatewayModel,
+      messages: [{ role: 'system', content: system }, { role: 'user', content: payload }],
+      max_completion_tokens: 512,
+      ...(gatewayModel === 'openai/gpt-oss-20b' && { reasoning_effort: 'low' }),
+    }),
+    signal: AbortSignal.timeout(25_000),
+  });
+  if (!response.ok) throw new Error(`AI Gateway returned HTTP ${response.status}.`);
+  const result = await response.json();
+  if (trace) {
+    trace.input_tokens += result.usage?.prompt_tokens ?? 0;
+    trace.output_tokens += result.usage?.completion_tokens ?? 0;
+  }
+  return result.choices?.[0]?.message?.content?.trim() ?? '';
+}
+
+async function rankPassages(question, passages, trace) {
+  if (!passages.length) return null;
+  const { tokenizer, session } = await hostedReranker();
+  const batch = tokenizer.encodeBatch(passages.map(({ text }) => [question, text]), {
+    padding: { padId: 0, padToken: '[PAD]' }, truncation: { maxLength: 512 },
+  });
+  const { logits } = await session.run(bertFeeds(session, batch));
+  try {
+    if (trace) trace.input_tokens += batch.reduce((total, item) =>
+      total + item.attentionMask.reduce((sum, token) => sum + token, 0), 0);
+    const scores = Array.from(logits.data);
+    const best = Math.max(...scores);
+    return best >= 0 ? scores.indexOf(best) : null;
+  } finally {
+    logits.dispose();
+  }
+}
+
 export function chooseEvidence(question, passages, system, trace, { numberedOnly = false } = {}) {
+  if (hosted && !gatewayModel) return rankPassages(question, passages, trace);
   const evidence = passages.map(({ status, version, text }, i) => ({ number: i + 1, status, version, text }));
   const payload = `{"question": ${promptValue(question)}, "passages": [${evidence.map(promptObject).join(', ')}]}`;
   const prompt = `<|im_start|>system\n${system}<|im_end|>\n<|im_start|>user\n${payload}<|im_end|>\n<|im_start|>assistant\n`;
   const choice = selectionQueue.then(async () => {
     const choices = numberedOnly ? Array.from({ length: passages.length + 1 }, (_, index) => index) : undefined;
-    const output = await generate(prompt, trace, choices);
+    const output = await (hosted ? hostedChoice(system, payload, trace) : generate(prompt, trace, choices));
     if (output === 'NONE' || (numberedOnly && output === '0')) return null;
     if (!/^[1-9][0-9]*(?:\s*,\s*[1-9][0-9]*)*$/.test(output)) {
       if (trace) trace.invalid_model_outputs++;

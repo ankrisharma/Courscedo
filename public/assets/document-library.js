@@ -11,6 +11,7 @@ const signInError = byId("sign-in-error");
 let activeAccount;
 let knowledgeState;
 let knowledgeRequest;
+let directUpload = false;
 
 function ownsCourse() {
   return activeAccount?.role === "owner" && activeAccount.courses.includes(courseSelector.value);
@@ -34,6 +35,7 @@ function showKnowledgeView(view) {
 
 function renderKnowledge(state) {
   knowledgeState = state;
+  if (state && Object.hasOwn(state, "directUpload")) directUpload = state.directUpload;
   const published = state?.published ?? [];
   const draft = state?.draft ?? [];
   const draftNames = new Set(draft.map(file => file.filename));
@@ -73,7 +75,23 @@ function renderKnowledge(state) {
   publishButton.disabled = !state?.changed || !state.tested || Boolean(knowledgeRequest);
 }
 
-async function updateKnowledge({ path = "", method = "GET", body, message } = {}) {
+async function uploadDocuments(files, course) {
+  if (!directUpload) {
+    const body = new FormData();
+    for (const file of files) body.append("documents", file);
+    return api(knowledgePath + "/documents", { body, course });
+  }
+  const { put } = await import("./blob-upload.js");
+  const uploads = [];
+  for (const file of files) {
+    const { pathname, token } = await api(knowledgePath + "/uploads/token", { body: { size: file.size }, course });
+    await put(pathname, file, { access: "private", token, contentType: file.type || "application/octet-stream" });
+    uploads.push({ filename: file.name, pathname });
+  }
+  return api(knowledgePath + "/uploads/finish", { body: { files: uploads }, course });
+}
+
+async function updateKnowledge({ path = "", method = "GET", body, files, message } = {}) {
   if (!ownsCourse()) return;
   if (knowledgeRequest) return knowledgeRequest;
   const course = courseSelector.value;
@@ -87,12 +105,12 @@ async function updateKnowledge({ path = "", method = "GET", body, message } = {}
   publishButton.disabled = true;
   restorePublishedButton.disabled = true;
   courseSelector.disabled = true;
-  knowledgeRequest = api(knowledgePath + path, { method, body, course })
+  knowledgeRequest = (files ? uploadDocuments(files, course) : api(knowledgePath + path, { method, body, course }))
     .then(state => {
       if (account !== activeAccount) return;
       renderKnowledge(state);
       if (message) status.textContent = message;
-      if (path === "/documents" && method === "POST") libraryForm.reset();
+      if (files) libraryForm.reset();
       return state;
     })
     .catch(error => {
@@ -199,7 +217,5 @@ libraryForm.addEventListener("submit", event => {
     byId("library-error").textContent = "Choose up to five files under 12 MiB total.";
     return;
   }
-  const body = new FormData();
-  for (const file of files) body.append("documents", file);
-  updateKnowledge({ path: "/documents", method: "POST", body, message: "Files saved to the draft." });
+  updateKnowledge({ files, method: "POST", message: "Files saved to the draft." });
 });

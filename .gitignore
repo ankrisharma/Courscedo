@@ -14,3 +14,4 @@ __pycache__/
 /node_modules/
 /archive/python/.venv/
 /archive/python/data/
+/public/assets/blob-upload.js

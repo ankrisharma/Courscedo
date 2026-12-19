@@ -8,7 +8,8 @@ import { courseIds, courseLibraryKey, libraryKeyPattern, listDocuments, maxDocum
   removeDocument, saveDocuments } from './document-library.js';
 import { indexUploads, inspectUploads, InvalidDocument, isObject, openRepository } from './repository.js';
 import { courseKnowledgeBase } from './knowledge-base.js';
-import { AccountExists, getSession, saveAccount, sessionCookie, sessionId, sessionLifetime, signIn, signOut, validEmail } from './course-access.js';
+import { AccountExists, clearAccountAttempts, countAccountAttempt, getSession, saveAccount, sessionCookie, sessionId,
+  sessionLifetime, signIn, signOut, validEmail } from './course-access.js';
 import { createConversations } from './conversations.js';
 import { contentSecurityPolicy } from './http-policy.js';
 
@@ -33,17 +34,10 @@ function libraryKey(req, course = requestedCourse(req)) {
   return courseLibraryKey(key, course);
 }
 
-function limitAccountAttempts(attempts, address, max, action) {
-  const now = Date.now();
-  for (const [key, attempt] of attempts) {
-    if (attempt.expires <= now) attempts.delete(key);
-  }
-  const attempt = attempts.get(address) ?? { count: 0, expires: now + 15 * 60 * 1000 };
-  if (attempt.count >= max || (!attempts.has(address) && attempts.size >= 10000)) {
+async function limitAccountAttempts(database, address, max, action) {
+  if (!await countAccountAttempt(database, `${action}:${address}`, max)) {
     throw new HttpError(429, `Too many ${action} attempts. Try again in 15 minutes.`);
   }
-  attempt.count++;
-  attempts.set(address, attempt);
 }
 
 const counts = () => ({ requests: 0, client_errors: 0, server_errors: 0, questions_completed: 0, fallbacks: 0,
@@ -90,19 +84,19 @@ function metrics() {
 }
 
 export function createApp({ database, log = event => console.log(JSON.stringify(event)), evaluation, courseMaterials = {},
-  legacy = false, secureCookies = false }) {
+  legacy = false, secureCookies = false, dispatchChat, fileUploads, trustProxy = false, checkHealth }) {
   const app = express();
   const stats = metrics();
   const knowledge = courseKnowledgeBase(database, courseMaterials);
-  const chats = createConversations(database, (course, question) =>
-    answerFromUploads(knowledge.published(course), question, newTrace()), error => {
+  const chats = createConversations(database, async (course, question) =>
+    answerFromUploads(await knowledge.published(course), question, newTrace()), error => {
       const trace = newTrace();
       traceError(trace, 'chat_job', error);
       log({ route: 'chat_job', ...trace });
-    });
+    }, dispatchChat);
   app.locals.startBackgroundChats = () => chats.start();
-  const signInAttempts = new Map();
-  const signUpAttempts = new Map();
+  app.locals.processChat = (job, retry) => chats.process(job, retry);
+  app.set('trust proxy', trustProxy);
   const authCookieOptions = req => ({ httpOnly: true, sameSite: 'strict', secure: secureCookies || req.secure, path: '/' });
   const accountFor = req => getSession(database, sessionId(req));
   const courseRequired = req => {
@@ -110,8 +104,8 @@ export function createApp({ database, log = event => console.log(JSON.stringify(
     if (!course) throw new HttpError(422, 'Choose a course.');
     return course;
   };
-  const courseAccess = (req, course, owner = false) => {
-    const account = accountFor(req);
+  const courseAccess = async (req, course, owner = false) => {
+    const account = await accountFor(req);
     if (!account) throw new HttpError(401, 'Sign in to continue.');
     if (!account.courses.includes(course) || (owner && account.role !== 'owner')) {
       if (!owner) throw new HttpError(403, 'Your account does not have access to this course.');
@@ -119,9 +113,9 @@ export function createApp({ database, log = event => console.log(JSON.stringify(
     }
     return account;
   };
-  const allowOwner = (req, res, next) => {
+  const allowOwner = async (req, res, next) => {
     res.locals.course = courseRequired(req);
-    courseAccess(req, res.locals.course, true);
+    res.locals.owner = await courseAccess(req, res.locals.course, true);
     next();
   };
   app.disable('x-powered-by');
@@ -131,7 +125,9 @@ export function createApp({ database, log = event => console.log(JSON.stringify(
     const trace = res.locals.trace = newTrace();
     res.set({ 'X-Request-ID': id, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' });
     const page = req.path.toLowerCase().replace(/\/$/, '') || '/';
-    if (['/', '/signup', '/docs'].includes(page) || page.startsWith('/assets/')) res.set('Content-Security-Policy', contentSecurityPolicy);
+    if (['/', '/signup', '/docs'].includes(page) || page.startsWith('/assets/')) {
+      res.set('Content-Security-Policy', fileUploads?.contentSecurityPolicy ?? contentSecurityPolicy);
+    }
     if (['/', '/signup'].includes(page) || page.startsWith('/v1/')) res.set('Cache-Control', 'no-store');
     if (req.path.startsWith('/v1/') && req.path !== '/v1/metrics') {
       const observe = status => {
@@ -158,7 +154,10 @@ export function createApp({ database, log = event => console.log(JSON.stringify(
     next();
   });
   app.use('/assets', express.static(join(publicDirectory, 'assets'), { index: false }));
-  app.get('/healthz', (_req, res) => res.json({ status: 'ok' }));
+  app.get('/healthz', async (_req, res) => {
+    await checkHealth?.();
+    res.set('Cache-Control', 'no-store').json({ status: 'ok' });
+  });
   app.get('/', (_req, res) => res.sendFile(join(publicDirectory, 'index.html')));
   app.get('/signup', (_req, res) => res.sendFile(join(publicDirectory, 'signup.html')));
   app.get('/docs', (_req, res) => res.sendFile(join(publicDirectory, 'api.html')));
@@ -192,14 +191,14 @@ export function createApp({ database, log = event => console.log(JSON.stringify(
     }
   }
 
-  app.use('/v1/chats', (req, res, next) => {
+  app.use('/v1/chats', async (req, res, next) => {
     const course = courseRequired(req);
     res.locals.chatCourse = course;
-    res.locals.chatAccount = courseAccess(req, course);
+    res.locals.chatAccount = await courseAccess(req, course);
     next();
   });
-  app.get('/v1/chats', (_req, res) => res.json({
-    chats: chats.list(res.locals.chatAccount.email, res.locals.chatCourse),
+  app.get('/v1/chats', async (_req, res) => res.json({
+    chats: await chats.list(res.locals.chatAccount.email, res.locals.chatCourse),
   }));
   function chatQuestion(body) {
     const { question, requestId } = body ?? {};
@@ -208,19 +207,19 @@ export function createApp({ database, log = event => console.log(JSON.stringify(
     }
     return { requestId, question: redactPersonalData(validateQuestion(question)).text };
   }
-  app.post('/v1/chats', express.json({ limit: '16kb' }), (req, res) => {
+  app.post('/v1/chats', express.json({ limit: '16kb' }), async (req, res) => {
     const first = req.body === undefined ? undefined : chatQuestion(req.body);
-    res.status(first ? 202 : 201).json(chats.create(res.locals.chatAccount.email, res.locals.chatCourse, first));
+    res.status(first ? 202 : 201).json(await chats.create(res.locals.chatAccount.email, res.locals.chatCourse, first));
   });
-  app.get('/v1/chats/:id', (req, res) =>
-    res.json(chats.read(res.locals.chatAccount.email, res.locals.chatCourse, req.params.id)));
-  app.post('/v1/chats/:id/questions', express.json({ limit: '16kb' }), (req, res) => {
+  app.get('/v1/chats/:id', async (req, res) =>
+    res.json(await chats.read(res.locals.chatAccount.email, res.locals.chatCourse, req.params.id)));
+  app.post('/v1/chats/:id/questions', express.json({ limit: '16kb' }), async (req, res) => {
     const { question, requestId } = chatQuestion(req.body);
-    res.status(202).json(chats.send(res.locals.chatAccount.email, res.locals.chatCourse, req.params.id, requestId, question));
+    res.status(202).json(await chats.send(res.locals.chatAccount.email, res.locals.chatCourse, req.params.id, requestId, question));
   });
 
-  app.get('/v1/metrics', (req, res) => {
-    if (!legacy && accountFor(req)?.role !== 'owner') throw new HttpError(403, 'Course owner access is required.');
+  app.get('/v1/metrics', async (req, res) => {
+    if (!legacy && (await accountFor(req))?.role !== 'owner') throw new HttpError(403, 'Course owner access is required.');
     res.json(stats.snapshot());
   });
   app.post('/v1/questions', express.json({ limit: '16kb' }), async (req, res) => {
@@ -228,10 +227,10 @@ export function createApp({ database, log = event => console.log(JSON.stringify(
     const question = validateQuestion(req.body.question);
     const course = requestedCourse(req);
     if (course) {
-      if (!legacy) courseAccess(req, course);
+      if (!legacy) await courseAccess(req, course);
       const uploads = legacy
         ? readCourseDocuments(database, libraryKey(req, course), courseMaterials[course] ?? [])
-        : knowledge.published(course);
+        : await knowledge.published(course);
       return res.json(await answerFromUploads(uploads, question, res.locals.trace));
     }
     if (!legacy) throw new HttpError(422, 'Choose a course.');
@@ -239,7 +238,7 @@ export function createApp({ database, log = event => console.log(JSON.stringify(
       answerQuestion(db, question, { ...evaluation, trace: res.locals.trace }));
     res.json(answer);
   });
-  app.get('/v1/session', (req, res) => res.json({ account: accountFor(req) }));
+  app.get('/v1/session', async (req, res) => res.json({ account: await accountFor(req) }));
   if (!legacy) app.post('/v1/signup', express.json({ limit: '4kb' }), async (req, res) => {
     const { email, password } = req.body ?? {};
     if (!isObject(req.body) || Object.keys(req.body).some(key => !['email', 'password'].includes(key))) {
@@ -249,7 +248,7 @@ export function createApp({ database, log = event => console.log(JSON.stringify(
     if (typeof password !== 'string' || Array.from(password).length < 15 || password.length > 256) {
       throw new HttpError(422, 'Use a password with 15 to 256 characters.');
     }
-    limitAccountAttempts(signUpAttempts, req.ip, 5, 'signup');
+    await limitAccountAttempts(database, req.ip, 5, 'signup');
     try {
       await saveAccount(database, { email, password, role: 'learner', courses: courseIds });
     } catch (error) {
@@ -270,21 +269,23 @@ export function createApp({ database, log = event => console.log(JSON.stringify(
       throw new HttpError(422, 'Enter your email and password.');
     }
     const address = req.ip;
-    limitAccountAttempts(signInAttempts, address, 10, 'sign-in');
+    await limitAccountAttempts(database, address, 10, 'sign-in');
     const session = await signIn(database, email, password, sessionId(req));
     if (!session) throw new HttpError(401, 'Email or password is incorrect.');
-    signInAttempts.delete(address);
+    await clearAccountAttempts(database, `sign-in:${address}`);
     res.cookie(sessionCookie, session.id, { ...authCookieOptions(req), maxAge: sessionLifetime });
     res.json({ account: session.account });
   });
-  app.delete('/v1/session', (req, res) => {
-    signOut(database, sessionId(req));
+  app.delete('/v1/session', async (req, res) => {
+    await signOut(database, sessionId(req));
     res.clearCookie(sessionCookie, authCookieOptions(req));
     res.json({ account: null });
   });
 
   app.use('/v1/knowledge-base', allowOwner);
-  app.get('/v1/knowledge-base', (_req, res) => res.json(knowledge.overview(res.locals.course)));
+  app.get('/v1/knowledge-base', async (_req, res) => res.json({
+    ...await knowledge.overview(res.locals.course), ...(fileUploads && { directUpload: true }),
+  }));
   app.post('/v1/knowledge-base/documents', requireMultipart,
     express.raw({ limit: maxDocumentBytes + 64 * 1024, type: 'multipart/form-data', inflate: false }),
     async (req, res) => {
@@ -298,18 +299,27 @@ export function createApp({ database, log = event => console.log(JSON.stringify(
         throw new HttpError(413, 'Choose documents under 12 MiB total.');
       }
       const course = res.locals.course;
-      knowledge.save(course, await inspectUploads(files));
-      res.json(knowledge.overview(course));
+      await knowledge.save(course, await inspectUploads(files));
+      res.json(await knowledge.overview(course));
     });
-  app.delete('/v1/knowledge-base/documents/:id', (req, res) => {
+  if (fileUploads) {
+    app.post('/v1/knowledge-base/uploads/token', express.json({ limit: '4kb' }), async (req, res) =>
+      res.json(await fileUploads.token(req, res.locals)));
+    app.post('/v1/knowledge-base/uploads/finish', express.json({ limit: '8kb' }), async (req, res) => {
+      const course = res.locals.course;
+      await fileUploads.finish(req.body, res.locals, async files => knowledge.save(course, await inspectUploads(files)));
+      res.json(await knowledge.overview(course));
+    });
+  }
+  app.delete('/v1/knowledge-base/documents/:id', async (req, res) => {
     const course = res.locals.course;
-    knowledge.remove(course, req.params.id);
-    res.json(knowledge.overview(course));
+    await knowledge.remove(course, req.params.id);
+    res.json(await knowledge.overview(course));
   });
-  app.post('/v1/knowledge-base/restore-published', (_req, res) => {
+  app.post('/v1/knowledge-base/restore-published', async (_req, res) => {
     const course = res.locals.course;
-    knowledge.restorePublished(course);
-    res.json(knowledge.overview(course));
+    await knowledge.restorePublished(course);
+    res.json(await knowledge.overview(course));
   });
   app.post('/v1/knowledge-base/tests', requireMultipart,
     express.raw({ limit: '64kb', type: 'multipart/form-data', inflate: false }),
@@ -317,18 +327,18 @@ export function createApp({ database, log = event => console.log(JSON.stringify(
       const { cases, ids, uploads } = await readRun(req);
       if (ids.length || uploads.length) throw new HttpError(422, 'Tests for publication must use the complete draft.');
       const course = res.locals.course;
-      const test = knowledge.beginTest(course);
+      const test = await knowledge.beginTest(course);
       const report = await evaluateDocumentBatch(cases, test.files, res.locals.trace, { course: true, database, source: 'draft' });
       const evidenceCheck = report.cases.some(entry => entry.status === 'answered' && entry.expected_text && entry.evidence.length);
-      const tested = knowledge.finishTest(course, test, !report.failed && !report.error && evidenceCheck);
+      const tested = await knowledge.finishTest(course, test, !report.failed && !report.error && evidenceCheck);
       res.json({ ...report, revision: test.revision, tested });
     });
-  app.post('/v1/knowledge-base/publish', express.json({ limit: '4kb' }), (req, res) => {
+  app.post('/v1/knowledge-base/publish', express.json({ limit: '4kb' }), async (req, res) => {
     const revision = req.body?.revision;
     if (!Number.isSafeInteger(revision)) throw new HttpError(422, 'Provide the tested draft revision.');
     const course = res.locals.course;
-    knowledge.publish(course, revision);
-    res.json(knowledge.overview(course));
+    await knowledge.publish(course, revision);
+    res.json(await knowledge.overview(course));
   });
 
   if (legacy) {

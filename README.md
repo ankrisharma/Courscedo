@@ -28,9 +28,24 @@ The models use the local Hugging Face cache and download on first use if their f
 
 ## Hosted deployment
 
-The backend Docker image runs the API and background chat worker together. Attach a persistent volume at `/data` for SQLite and the model cache, and use `/healthz` as the service health check. The Railway configuration uses one replica. Provision the first course owner using the account command below on the backend with the production volume mounted.
+The Vercel project runs the browser app, Express API, and background chat consumer. Its configuration is in `vercel.json`.
 
-Import the GitHub repository into Vercel and set `COURSCEDO_BACKEND_URL` to the hosted backend HTTPS origin before deploying. The repository’s `vercel.ts` serves the website from `public` and rewrites `/v1/*` to the backend so authentication stays on the same browser origin. For a direct CLI deployment, `npm run stage:vercel -- https://your-backend.example.com` creates an equivalent static project at `data/vercel-site`.
+1. Connect the GitHub repository to the Vercel project.
+2. Connect a Postgres database in the deployment environment. The API reads `DATABASE_URL` or `POSTGRES_URL`. Use a separate database or branch for a preview environment.
+3. Connect a **private** Vercel Blob store to supply `BLOB_READ_WRITE_TOKEN`. The browser uploads with a short-lived token. After validation, the API stores the documents in Postgres and removes the temporary uploads from Blob.
+4. Enable project OIDC for Vercel Queues. Vercel Queues processes submitted chat questions using the `courscedo-chats` topic in `iad1`. Vercel downloads two pinned MiniLM models into instance scratch space for retrieval and evidence ranking. To use AI Gateway for evidence selection, set `COURSCEDO_SELECTOR_MODEL` to a compatible model ID. Gateway authentication uses project OIDC or `AI_GATEWAY_API_KEY`.
+5. Deploy and check `/healthz`, then test learner signup, an owner draft upload, and a queued course answer. The three bundled courses seed their published versions on first access.
+
+Create a course owner from a terminal connected to the hosted database. Public signup creates learners only. The account command prints a randomly generated password.
+
+```powershell
+vercel env pull .env.production.local --environment=production
+node --env-file=.env.production.local scripts/account.js owner owner@example.com
+```
+
+The Postgres database starts with the bundled course materials. Local SQLite accounts, chats, and draft state require a separate data migration if they are needed online.
+
+The existing Docker deployment can also run the API and worker with SQLite and local models. Attach a persistent volume at `/data` and use `/healthz` as the health check. To serve a standalone Vercel frontend for that deployment, `npm run stage:vercel -- https://your-backend.example.com` stages its files at `data/vercel-site`.
 
 ## Learners and course owners
 
@@ -38,7 +53,7 @@ Both roles sign in with email and password. Learners can use **Chat** against pu
 
 Use [Create an account](http://127.0.0.1:8001/signup) to sign up as a learner with access to the three courses. Public signup always creates a learner. Provision course owners using the local account command below. Signup does not yet verify email ownership or provide self-service password recovery.
 
-Use **New chat** to start a separate conversation. The sidebar shows your saved chats for the selected course. Once the app queues a question, the local server finishes the answer and saves its citations even if you close the browser tab. Leave the server running to keep processing. The **Dark mode** switch saves its setting in the browser.
+Use **New chat** to start a separate conversation. The sidebar shows your saved chats for the selected course. Once the app queues a question, the background worker finishes the answer and saves its citations even if you close the browser tab. For a local installation, leave the server running to keep processing. The **Dark mode** switch saves its setting in the browser.
 
 On the first local startup with an empty account database, the server creates `owner@incedo.local` and `learner@incedo.local` with randomly generated passwords. Open `%LOCALAPPDATA%\IncedoCourseAssistant\sign-in.txt` on Windows to find the local starter credentials. The app stores salted password hashes in SQLite and signs users in with a server-side session cookie. Sign-out revokes that session.
 

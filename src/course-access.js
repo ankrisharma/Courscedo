@@ -3,7 +3,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
-import { courseIds, withLibrary } from './document-library.js';
+import { courseIds } from './document-library.js';
+import { courseStore } from './course-store.js';
 
 export const sessionCookie = 'incedo_course_session';
 export const sessionLifetime = 12 * 60 * 60 * 1000;
@@ -16,21 +17,6 @@ export const validEmail = email => typeof email === 'string' && email.length <= 
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(email));
 
 export class AccountExists extends Error {}
-
-function accountDb(database, operation) {
-  return withLibrary(database, db => {
-    db.exec(`
-      CREATE TABLE IF NOT EXISTS course_accounts (
-        email TEXT PRIMARY KEY, role TEXT NOT NULL CHECK (role IN ('owner', 'learner')),
-        courses TEXT NOT NULL, salt TEXT NOT NULL, password_hash BLOB NOT NULL
-      );
-      CREATE TABLE IF NOT EXISTS course_sessions (
-        id TEXT PRIMARY KEY, email TEXT NOT NULL REFERENCES course_accounts(email) ON DELETE CASCADE, expires_at INTEGER NOT NULL
-      );
-    `);
-    return operation(db);
-  });
-}
 
 function publicAccount(row) {
   return { email: row.email, role: row.role, courses: JSON.parse(row.courses) };
@@ -49,15 +35,13 @@ async function prepareAccount({ email, password, role, courses }) {
 
 export async function saveAccount(database, account, { replace = false } = {}) {
   const fields = await prepareAccount(account);
-  accountDb(database, db => {
-    db.exec('BEGIN IMMEDIATE');
+  await courseStore(database)(`account:${fields[0]}`, async db => {
     const conflict = replace
       ? 'DO UPDATE SET role = excluded.role, courses = excluded.courses, salt = excluded.salt, password_hash = excluded.password_hash'
       : 'DO NOTHING';
-    const saved = db.prepare(`INSERT INTO course_accounts VALUES (?, ?, ?, ?, ?) ON CONFLICT (email) ${conflict}`).run(...fields);
-    if (!saved.changes) throw new AccountExists('That account already exists. Use --replace to reset its password or assignments.');
-    if (replace) db.prepare('DELETE FROM course_sessions WHERE email = ?').run(fields[0]);
-    db.exec('COMMIT');
+    const saved = await db.run(`INSERT INTO course_accounts VALUES (?, ?, ?, ?, ?) ON CONFLICT (email) ${conflict}`, ...fields);
+    if (!saved) throw new AccountExists('That account already exists. Use --replace to reset its password or assignments.');
+    if (replace) await db.run('DELETE FROM course_sessions WHERE email = ?', fields[0]);
   });
 }
 
@@ -66,42 +50,38 @@ export function sessionId(req) {
   return match?.[1];
 }
 
-export function getSession(database, id) {
+export async function getSession(database, id) {
   if (!id) return null;
-  const row = accountDb(database, db => db.prepare(`
+  const row = await courseStore(database)(null, db => db.get(`
     SELECT account.email, account.role, account.courses
       FROM course_sessions session JOIN course_accounts account USING (email)
      WHERE session.id = ? AND session.expires_at > ?
-  `).get(sessionDigest(id), Date.now()));
+  `, sessionDigest(id), Date.now()));
   return row ? publicAccount(row) : null;
 }
 
 export async function signIn(database, email, password, previousId) {
-  const row = accountDb(database, db => db.prepare('SELECT * FROM course_accounts WHERE email = ?').get(normalizeEmail(email)));
+  const use = courseStore(database);
+  const row = await use(null, db => db.get('SELECT * FROM course_accounts WHERE email = ?', normalizeEmail(email)));
   const candidate = Buffer.from(await hashPassword(password, row?.salt ?? passwordSalt));
   if (!row || !timingSafeEqual(candidate, row.password_hash)) return null;
   const id = randomBytes(32).toString('hex');
-  return accountDb(database, db => {
-    db.exec('BEGIN IMMEDIATE');
-    const current = db.prepare('SELECT salt FROM course_accounts WHERE email = ?').get(row.email);
-    if (current?.salt !== row.salt) {
-      db.exec('COMMIT');
-      return null;
-    }
-    db.prepare('DELETE FROM course_sessions WHERE expires_at <= ? OR id = ?')
-      .run(Date.now(), previousId ? sessionDigest(previousId) : '');
-    db.prepare('INSERT INTO course_sessions VALUES (?, ?, ?)').run(sessionDigest(id), row.email, Date.now() + sessionLifetime);
-    db.exec('COMMIT');
+  return use(`account:${row.email}`, async db => {
+    const current = await db.get('SELECT salt FROM course_accounts WHERE email = ?', row.email);
+    if (current?.salt !== row.salt) return null;
+    await db.run('DELETE FROM course_sessions WHERE expires_at <= ? OR id = ?', Date.now(), previousId ? sessionDigest(previousId) : '');
+    await db.run('INSERT INTO course_sessions VALUES (?, ?, ?)', sessionDigest(id), row.email, Date.now() + sessionLifetime);
     return { id, account: publicAccount(row) };
   });
 }
 
 export function signOut(database, id) {
-  if (id) accountDb(database, db => db.prepare('DELETE FROM course_sessions WHERE id = ?').run(sessionDigest(id)));
+  if (id) return courseStore(database)(null, db => db.run('DELETE FROM course_sessions WHERE id = ?', sessionDigest(id)));
 }
 
 export async function bootstrapLocalAccounts(database) {
-  if (accountDb(database, db => db.prepare('SELECT 1 FROM course_accounts LIMIT 1').get())) return;
+  const use = courseStore(database);
+  if (await use(null, db => db.get('SELECT 1 FROM course_accounts LIMIT 1'))) return;
   const path = join(process.env.LOCALAPPDATA || homedir(), 'IncedoCourseAssistant', 'sign-in.txt');
   const credentials = ['owner', 'learner'].map(role =>
     `${role}@incedo.local ${randomBytes(18).toString('base64url')}`).join('\n') + '\n';
@@ -118,13 +98,27 @@ export async function bootstrapLocalAccounts(database) {
     const password = lines.find(line => line.startsWith(`${email} `))?.slice(email.length + 1);
     accounts.push(await prepareAccount({ email, password, role, courses: courseIds }));
   }
-  accountDb(database, db => {
-    db.exec('BEGIN IMMEDIATE');
-    if (!db.prepare('SELECT 1 FROM course_accounts LIMIT 1').get()) {
-      const insert = db.prepare('INSERT INTO course_accounts VALUES (?, ?, ?, ?, ?)');
-      for (const account of accounts) insert.run(...account);
+  await use('local:bootstrap', async db => {
+    if (!await db.get('SELECT 1 FROM course_accounts LIMIT 1')) {
+      for (const account of accounts) await db.run('INSERT INTO course_accounts VALUES (?, ?, ?, ?, ?)', ...account);
     }
-    db.exec('COMMIT');
   });
   return path;
+}
+
+export async function countAccountAttempt(database, scope, maximum) {
+  const now = Date.now();
+  const attempt = await courseStore(database)(null, db => db.get(`
+    INSERT INTO account_attempts (scope, count, expires) VALUES (?, 1, ?)
+    ON CONFLICT (scope) DO UPDATE SET
+      count = CASE WHEN account_attempts.expires <= ? THEN 1 ELSE account_attempts.count + 1 END,
+      expires = CASE WHEN account_attempts.expires <= ? THEN excluded.expires ELSE account_attempts.expires END
+    WHERE account_attempts.expires <= ? OR account_attempts.count < ?
+    RETURNING count
+  `, scope, now + 15 * 60 * 1000, now, now, now, maximum));
+  return Boolean(attempt);
+}
+
+export function clearAccountAttempts(database, scope) {
+  return courseStore(database)(null, db => db.run('DELETE FROM account_attempts WHERE scope = ? OR expires <= ?', scope, Date.now()));
 }

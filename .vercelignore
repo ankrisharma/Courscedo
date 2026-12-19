@@ -1,0 +1,11 @@
+.env*
+.git
+.railway
+.venv
+archive
+data
+docs
+fixtures
+output
+tests
+public/assets/blob-upload.js
